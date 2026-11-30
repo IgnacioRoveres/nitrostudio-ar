@@ -3,6 +3,7 @@ import {
   DEADLINE,
   EMAIL,
   INSTAGRAM,
+  MORE_OFFERS,
   OFFERS,
   SERVICES,
   WORKS,
@@ -13,13 +14,10 @@ import {
 
 const waGeneral = whatsappLink("Buen día. Les escribo desde nitrostudio.ar para hacer una consulta.");
 const primaryHref = waGeneral ?? mailLink("Consulta desde nitrostudio.ar");
-const primaryLabel = waGeneral ? "Escríbannos por WhatsApp" : "Escríbannos por mail";
+const primaryLabel = waGeneral ? "Escríbannos por WhatsApp" : "Escríbannos";
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="font-mono text-xs tracking-[0.25em] text-cyan uppercase sm:text-sm">{children}</p>
-  );
-}
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-cyan px-6 py-3.5 font-semibold text-ink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -29,64 +27,59 @@ function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
+function SectionTitle({ title, aside }: { title: string; aside?: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      {aside}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <a href="#" className="text-lg font-bold tracking-tight">
             Nitro<span className="text-cyan">studio</span>
           </a>
-          <nav className="hidden gap-6 text-sm text-mute md:flex">
-            <a href="#servicios" className="hover:text-white">Servicios</a>
-            <a href="#fiestas" className="hover:text-white">Fiestas</a>
+          <nav className="hidden gap-8 text-sm text-mute sm:flex">
+            <a href="#fiestas" className="hover:text-white">Ofertas</a>
             <a href="#trabajos" className="hover:text-white">Trabajos</a>
             <a href="#contacto" className="hover:text-white">Contacto</a>
           </nav>
-          <a
-            href={primaryHref}
-            className="rounded-lg bg-cyan px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110"
-          >
+          <a href={primaryHref} className="rounded-lg bg-cyan px-4 py-2 text-sm font-semibold text-ink hover:brightness-110">
             Contacto
           </a>
         </div>
       </header>
 
       <main>
-        {/* Hero */}
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 pb-16 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-20 md:pb-24">
+        {/* Hero: una idea, un botón */}
+        <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 pt-10 pb-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:pt-20 md:pb-20">
           <div>
-            <Eyebrow>Agencia · Zárate · Español &amp; English</Eyebrow>
-            <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">
-              Redes, webs y Google Maps para su negocio.{" "}
-              <span className="text-cyan">A toda máquina.</span>
+            <h1 className="text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl">
+              Su negocio, <span className="text-cyan">a toda máquina.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-mute">
-              Les armamos el contenido, el sitio y el perfil de Google en un solo lugar, con atención personal y
-              tiempos cortos. ¿Lo quieren para ayer? Dale nitro.
+            <p className="mt-6 max-w-md text-lg text-mute">
+              Redes, web y Google Maps en un solo lugar. Desde Zárate, con atención personal.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={primaryHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-cyan px-6 py-3 font-semibold text-ink transition hover:brightness-110"
-              >
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href={primaryHref} className={btnPrimary}>
                 {waGeneral && <WhatsAppIcon />}
                 {primaryLabel}
               </a>
-              <a
-                href="#fiestas"
-                className="rounded-lg border border-line px-6 py-3 font-semibold transition hover:border-cyan hover:text-cyan"
-              >
-                Ver ofertas de fiestas
+              <a href="#fiestas" className="font-semibold text-mute hover:text-white">
+                Ver ofertas de fiestas ↓
               </a>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-sm md:max-w-md">
-            <div className="absolute inset-8 rounded-full bg-cyan/10 blur-3xl" aria-hidden="true" />
+          <div className="relative mx-auto w-3/4 max-w-sm md:w-full">
+            <div className="absolute inset-10 rounded-full bg-cyan/10 blur-3xl" aria-hidden="true" />
             <Image
               src="/nitrito.webp"
-              alt="Nitrito, el robot mascota de NitroStudio, volando con un celular"
+              alt="Nitrito, la mascota de NitroStudio"
               width={800}
               height={800}
               priority
@@ -95,155 +88,153 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Servicios */}
-        <section id="servicios" className="scroll-mt-20 border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-            <Eyebrow>01 · Qué hacemos</Eyebrow>
-            <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-              Todo lo que su negocio necesita para que lo encuentren y lo elijan.
-            </h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {SERVICES.map((s) => (
-                <article key={s.title} className="rounded-2xl border border-line bg-panel p-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan/10 font-mono text-lg font-bold text-cyan">
-                    {s.icon}
-                  </div>
-                  <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-mute">{s.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
+        {/* Servicios: tira simple */}
+        <section aria-label="Qué hacemos" className="border-y border-line">
+          <ul className="mx-auto grid max-w-5xl divide-line px-4 sm:grid-cols-3 sm:divide-x sm:px-6">
+            {SERVICES.map((s) => (
+              <li key={s.title} className="flex items-center gap-4 py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan/10 font-mono font-bold text-cyan">
+                  {s.icon}
+                </span>
+                <div>
+                  <p className="font-semibold">{s.title}</p>
+                  <p className="text-sm text-mute">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Ofertas */}
-        <section id="fiestas" className="scroll-mt-20 border-t border-line bg-panel/40">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <Eyebrow>02 · Ofertas de diciembre</Eyebrow>
-                <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Su negocio, listo para las fiestas.</h2>
-              </div>
-              <p className="rounded-full border border-cyan/40 px-4 py-1.5 font-mono text-sm text-cyan">
-                Pedidos hasta el {DEADLINE}
-              </p>
-            </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {OFFERS.map((o, i) => (
+        <section id="fiestas" className="scroll-mt-16">
+          <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-24">
+            <SectionTitle
+              title="Ofertas de fiestas"
+              aside={
+                <span className="rounded-full bg-cyan/10 px-3 py-1 text-sm font-medium text-cyan">
+                  Pedidos hasta el {DEADLINE}
+                </span>
+              }
+            />
+
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {OFFERS.map((o) => (
                 <article
                   key={o.name}
-                  className={`flex flex-col rounded-2xl border p-6 ${
-                    i === OFFERS.length - 1 && OFFERS.length % 3 === 1 ? "sm:col-span-2 lg:col-span-3" : ""
-                  } ${
-                    o.featured ? "border-cyan/60 bg-cyan/5" : "border-line bg-panel"
+                  className={`relative flex flex-col rounded-2xl p-6 ${
+                    o.tag ? "bg-cyan text-ink" : "border border-line bg-panel"
                   }`}
                 >
-                  <h3 className="text-lg font-semibold">{o.name}</h3>
-                  <p className="mt-3">
-                    <span className="text-2xl font-bold text-cyan">{o.price}</span>
-                    {o.regular && <span className="ml-2 text-sm text-mute line-through">{o.regular}</span>}
+                  {o.tag && (
+                    <span className="absolute top-6 right-6 rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-cyan">
+                      {o.tag}
+                    </span>
+                  )}
+                  <h3 className="font-semibold">{o.name}</h3>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <span className="text-4xl font-bold tracking-tight">{o.price}</span>
+                    {o.regular && (
+                      <span className={`text-sm line-through ${o.tag ? "text-ink/60" : "text-mute"}`}>{o.regular}</span>
+                    )}
                   </p>
-                  <p className="mt-3 flex-1 text-mute">{o.text}</p>
+                  <p className={`mt-3 flex-1 ${o.tag ? "text-ink/80" : "text-mute"}`}>{o.text}</p>
                   <a
                     href={contactLink(o.name)}
-                    className="mt-5 text-sm font-semibold text-cyan hover:underline"
+                    className={`mt-6 rounded-xl py-3 text-center font-semibold transition ${
+                      o.tag ? "bg-ink text-white hover:bg-ink/85" : "border border-line hover:border-cyan hover:text-cyan"
+                    }`}
                   >
-                    Lo quiero →
+                    Lo quiero
                   </a>
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm text-mute">Precios en pesos argentinos. Piezas sueltas: pago 100% por adelantado.</p>
+
+            <details className="group mt-4 rounded-2xl border border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+                Más opciones
+                <span className="text-mute transition group-open:rotate-45" aria-hidden="true">＋</span>
+              </summary>
+              <ul className="divide-y divide-line border-t border-line">
+                {MORE_OFFERS.map((o) => (
+                  <li key={o.name}>
+                    <a
+                      href={contactLink(o.name)}
+                      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-4 hover:bg-panel"
+                    >
+                      <span>
+                        <span className="font-medium">{o.name}</span>
+                        <span className="block text-sm text-mute sm:ml-3 sm:inline">{o.text}</span>
+                      </span>
+                      <span className="font-semibold text-cyan">{o.price}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </section>
 
         {/* Trabajos */}
-        <section id="trabajos" className="scroll-mt-20 border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-            <Eyebrow>03 · Trabajos</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Sitios que ya están andando.</h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <section id="trabajos" className="scroll-mt-16 border-t border-line">
+          <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-24">
+            <SectionTitle title="Trabajos" />
+            <ul className="mt-8 divide-y divide-line border-y border-line">
               {WORKS.map((w) => (
-                <a
-                  key={w.name}
-                  href={w.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col rounded-2xl border border-line bg-panel p-6 transition hover:border-cyan"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs tracking-widest text-mute uppercase">{w.kind}</span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        w.demo ? "border border-line text-mute" : "bg-cyan text-ink"
-                      }`}
-                    >
-                      {w.demo ? "Demo" : "Cliente real"}
+                <li key={w.name}>
+                  <a
+                    href={w.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 py-5"
+                  >
+                    <span className="flex flex-wrap items-baseline gap-x-3">
+                      <span className="text-xl font-semibold group-hover:text-cyan sm:text-2xl">{w.name}</span>
+                      <span className="text-sm text-mute">
+                        {w.kind}
+                        {w.demo && " · Demo"}
+                      </span>
                     </span>
-                  </div>
-                  <h3 className="mt-4 text-2xl font-semibold group-hover:text-cyan">{w.name}</h3>
-                  <p className="mt-2 flex-1 text-mute">{w.text}</p>
-                  <span className="mt-5 font-mono text-sm text-cyan">
-                    {w.url.replace("https://", "")} ↗
-                  </span>
-                </a>
+                    <span className="text-xl text-mute transition group-hover:translate-x-1 group-hover:text-cyan" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* Contacto */}
-        <section id="contacto" className="scroll-mt-20 border-t border-line bg-panel/40">
-          <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 md:py-24">
-            <Eyebrow>04 · Contacto</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-              Cuéntennos de su negocio. <span className="text-cyan">Respondemos en el día.</span>
+        {/* Cierre */}
+        <section id="contacto" className="scroll-mt-16 border-t border-line">
+          <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 md:py-28">
+            <h2 className="text-4xl font-bold tracking-tight sm:text-6xl">
+              ¿Lo quieren para ayer?<br />
+              <span className="text-cyan">Dale nitro.</span>
             </h2>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {waGeneral && (
-                <a
-                  href={waGeneral}
-                  className="inline-flex items-center gap-2 rounded-lg bg-cyan px-6 py-3 font-semibold text-ink transition hover:brightness-110"
-                >
-                  <WhatsAppIcon /> WhatsApp
-                </a>
-              )}
-              <a
-                href={mailLink("Consulta desde nitrostudio.ar")}
-                className={`rounded-lg px-6 py-3 font-semibold transition ${
-                  waGeneral
-                    ? "border border-line hover:border-cyan hover:text-cyan"
-                    : "bg-cyan text-ink hover:brightness-110"
-                }`}
-              >
-                {EMAIL}
-              </a>
-              <a
-                href={INSTAGRAM}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-line px-6 py-3 font-semibold transition hover:border-cyan hover:text-cyan"
-              >
-                @nitrostudio.ar
-              </a>
-            </div>
+            <p className="mt-5 text-mute">Respondemos en el día.</p>
+            <a href={primaryHref} className={`${btnPrimary} mt-8`}>
+              {waGeneral && <WhatsAppIcon />}
+              {primaryLabel}
+            </a>
             <p className="mt-8 text-sm text-mute">
-              Lunes a viernes de 12 a 22 h · Sábados de 10 a 14 h · Zárate, Buenos Aires
+              <a href={mailLink("Consulta desde nitrostudio.ar")} className="hover:text-white">{EMAIL}</a>
+              <span className="mx-2">·</span>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-white">@nitrostudio.ar</a>
+              <span className="mx-2">·</span>
+              Lun a vie 12–22 h, sáb 10–14 h
             </p>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-mute sm:px-6">
-          <span>
-            © {new Date().getFullYear()} Nitro<span className="text-cyan">studio</span>
-          </span>
+        <div className="mx-auto flex max-w-5xl justify-between px-4 py-6 text-sm text-mute sm:px-6">
+          <span>© {new Date().getFullYear()} NitroStudio · Zárate</span>
           <span className="font-mono">Cargando… listo ⚡</span>
         </div>
       </footer>
 
-      {/* Botón flotante de WhatsApp: solo aparece si hay número configurado */}
       {waGeneral && (
         <a
           href={waGeneral}
