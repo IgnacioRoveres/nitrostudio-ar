@@ -92,14 +92,25 @@ export default function Home() {
         <section aria-label="Qué hacemos" className="border-y border-line">
           <ul className="mx-auto grid max-w-5xl divide-line px-4 sm:grid-cols-3 sm:divide-x sm:px-6">
             {SERVICES.map((s) => (
-              <li key={s.title} className="flex items-center gap-4 py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan/10 font-mono font-bold text-cyan">
-                  {s.icon}
-                </span>
-                <div>
-                  <p className="font-semibold">{s.title}</p>
-                  <p className="text-sm text-mute">{s.text}</p>
+              <li key={s.title} className="py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0 md:py-10">
+                <div className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan/10 font-mono font-bold text-cyan">
+                    {s.icon}
+                  </span>
+                  <div>
+                    <p className="font-semibold md:text-lg">{s.title}</p>
+                    <p className="text-sm text-mute">{s.text}</p>
+                  </div>
                 </div>
+                {/* Detalle solo en pantallas grandes: en el celular queda la versión corta */}
+                <ul className="mt-5 hidden space-y-2.5 text-sm md:block">
+                  {s.points.map((pt) => (
+                    <li key={pt} className="flex gap-2.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
+                      <span className="text-white/85">{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -217,13 +228,42 @@ export default function Home() {
               {waGeneral && <WhatsAppIcon />}
               {primaryLabel}
             </a>
-            <p className="mt-8 text-sm text-mute">
-              <a href={mailLink("Consulta desde nitrostudio.ar")} className="hover:text-white">{EMAIL}</a>
-              <span className="mx-2">·</span>
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-white">@nitrostudio.ar</a>
-              <span className="mx-2">·</span>
-              Lun a vie 12–22 h, sáb 10–14 h
-            </p>
+            <ul className="mx-auto mt-12 grid max-w-4xl gap-3 text-left sm:grid-cols-3">
+              {[
+                { icon: "✉", label: "Mail", value: EMAIL, href: mailLink("Consulta desde nitrostudio.ar") },
+                { icon: "◎", label: "Instagram", value: "@nitrostudio.ar", href: INSTAGRAM },
+                { icon: "◷", label: "Horario", value: "Lun a vie 12–22 h · Sáb 10–14 h" },
+              ].map((c) => {
+                const inner = (
+                  <>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan/10 text-lg text-cyan" aria-hidden="true">
+                      {c.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-medium tracking-wide text-mute uppercase">{c.label}</span>
+                      <span className="block text-sm font-medium">{c.value}</span>
+                    </span>
+                  </>
+                );
+                const cls = "flex items-center gap-3 rounded-2xl border border-line bg-panel p-4";
+                return (
+                  <li key={c.label}>
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        target={c.href.startsWith("http") ? "_blank" : undefined}
+                        rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className={`${cls} transition hover:border-cyan`}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       </main>

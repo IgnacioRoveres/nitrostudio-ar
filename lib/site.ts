@@ -25,9 +25,24 @@ export function contactLink(topic: string) {
 }
 
 export const SERVICES = [
-  { icon: "📱", title: "Redes", text: "Contenido, reels y gestión mensual." },
-  { icon: "</>", title: "Webs", text: "Landings y sitios rápidos que venden." },
-  { icon: "📍", title: "Google Maps", text: "Su negocio visible y con horarios al día." },
+  {
+    icon: "📱",
+    title: "Redes",
+    text: "Contenido, reels y gestión mensual.",
+    points: ["Plan y calendario de contenido", "Reels, posts y stories con diseño propio", "Comunidad e informe mensual"],
+  },
+  {
+    icon: "</>",
+    title: "Webs",
+    text: "Landings y sitios rápidos que venden.",
+    points: ["Landing pages pensadas para vender", "Sitios para negocios, en español e inglés", "Tiendas online en Tiendanube"],
+  },
+  {
+    icon: "📍",
+    title: "Google Maps",
+    text: "Su negocio visible y con horarios al día.",
+    points: ["Alta y verificación del perfil", "Horarios, fotos y servicios actualizados", "Reseñas y publicaciones mensuales"],
+  },
 ] as const;
 
 export const DEADLINE = "19/12";
