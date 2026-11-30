@@ -25,21 +25,9 @@ export function contactLink(topic: string) {
 }
 
 export const SERVICES = [
-  {
-    icon: "📱",
-    title: "Redes sociales",
-    text: "Estrategia, calendario, diseño de piezas, reels, publicación, comunidad e informes mensuales.",
-  },
-  {
-    icon: "</>",
-    title: "Desarrollo web",
-    text: "Landing pages que convierten, sitios para negocios y tiendas en Tiendanube. Rápidos, responsive y bilingües.",
-  },
-  {
-    icon: "📍",
-    title: "Google Maps",
-    text: "Alta y optimización del Perfil de Empresa de Google: horarios, fotos, servicios y reseñas reales.",
-  },
+  { icon: "📱", title: "Redes", text: "Contenido, reels y gestión mensual." },
+  { icon: "</>", title: "Webs", text: "Landings y sitios rápidos que venden." },
+  { icon: "📍", title: "Google Maps", text: "Su negocio visible y con horarios al día." },
 ] as const;
 
 export const DEADLINE = "19/12";
@@ -49,80 +37,48 @@ export type Offer = {
   price: string;
   regular?: string;
   text: string;
-  featured?: boolean;
+  tag?: string;
 };
 
+// Las 3 ofertas principales (tarjetas grandes).
 export const OFFERS: Offer[] = [
   {
     name: "Pack Fiestas",
     price: "$35.000",
     regular: "$60.000",
-    text: "3 piezas listas para publicar: saludo navideño, horarios de las fiestas y una promo. Entrega en 48 h.",
-    featured: true,
-  },
-  {
-    name: "Maps de Fiestas",
-    price: "desde $15.000",
-    regular: "$45.000",
-    text: "Cargamos los horarios del 24, 25, 31 y 1/1, una publicación navideña y fotos nuevas. Alta completa: $35.000.",
+    text: "Saludo, horarios de fiestas y una promo. Listo en 48 h.",
   },
   {
     name: "Combo Navidad",
     price: "$45.000",
-    text: "Pack Fiestas + Maps de Fiestas. Sus redes y su perfil de Google listos para diciembre.",
-    featured: true,
-  },
-  {
-    name: "Despedí el año",
-    price: "$40.000",
-    text: "Flyer, video corto de invitación y story para reservas de grupos y empresas.",
-  },
-  {
-    name: "Plan Diciembre",
-    price: "$200.000",
-    text: "8 videos + 12 posts con 2 visitas de filmación. Cupo para 2 o 3 negocios.",
-  },
-  {
-    name: "Empuje Meta",
-    price: "$25.000",
-    text: "Una campaña de Meta Ads armada y medida, con mini informe. La pauta la abona el cliente.",
+    text: "Pack Fiestas + horarios y fotos en Google Maps.",
+    tag: "Recomendado",
   },
   {
     name: "Enero Listo",
     price: "$130.000",
     regular: "$150.000",
-    text: "El Plan Arranque de enero abonado en diciembre. De regalo: Pack Fiestas bonificado.",
+    text: "Sus redes de enero resueltas. Pack Fiestas de regalo.",
   },
+];
+
+// El resto, en lista compacta.
+export const MORE_OFFERS: Offer[] = [
+  { name: "Maps de Fiestas", price: "desde $15.000", text: "Horarios del 24 al 1/1 en Google" },
+  { name: "Despedí el año", price: "$40.000", text: "Flyer + video + story de reservas" },
+  { name: "Plan Diciembre", price: "$200.000", text: "8 videos + 12 posts · cupos limitados" },
+  { name: "Empuje Meta", price: "$25.000", text: "1 campaña de Meta Ads + informe" },
 ];
 
 export type Work = {
   name: string;
   kind: string;
-  text: string;
   url: string;
   demo: boolean;
 };
 
 export const WORKS: Work[] = [
-  {
-    name: "Cerrajería SyF",
-    kind: "Ecommerce",
-    text: "Tienda online con pedidos por WhatsApp para una cerrajería.",
-    url: "https://cerrajeriasyf.com.ar",
-    demo: false,
-  },
-  {
-    name: "Mise",
-    kind: "Landing page",
-    text: "Landing bilingüe de un newsletter de cocina, pensada para sumar suscriptores.",
-    url: "https://mise-newsletter.netlify.app",
-    demo: true,
-  },
-  {
-    name: "Velvet Hour",
-    kind: "Sitio completo",
-    text: "Sitio bilingüe para un DJ de bodas: galería, testimonios y formulario de contacto.",
-    url: "https://velvethour-demo-2.netlify.app",
-    demo: true,
-  },
+  { name: "Cerrajería SyF", kind: "Tienda online", url: "https://cerrajeriasyf.com.ar", demo: false },
+  { name: "Mise", kind: "Landing page", url: "https://mise-newsletter.netlify.app", demo: true },
+  { name: "Velvet Hour", kind: "Sitio completo", url: "https://velvethour-demo-2.netlify.app", demo: true },
 ];
