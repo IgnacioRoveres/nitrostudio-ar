@@ -14,7 +14,7 @@ import {
 
 const waGeneral = whatsappLink("Buen día. Les escribo desde nitrostudio.ar para hacer una consulta.");
 const primaryHref = waGeneral ?? mailLink("Consulta desde nitrostudio.ar");
-const primaryLabel = waGeneral ? "Escríbannos por WhatsApp" : "Escríbannos";
+const primaryLabel = waGeneral ? "Contactanos por WhatsApp" : "Contactanos";
 
 const btnPrimary =
   "inline-flex items-center justify-center gap-2 rounded-xl bg-cyan px-6 py-3.5 font-semibold text-ink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
