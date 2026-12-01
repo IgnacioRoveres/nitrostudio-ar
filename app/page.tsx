@@ -60,7 +60,7 @@ export default function Home() {
         <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 pt-10 pb-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:pt-20 md:pb-20">
           <div>
             <h1 className="text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl">
-              Su negocio, <span className="text-cyan">a toda máquina.</span>
+              Tu negocio, <span className="text-cyan">a toda máquina.</span>
             </h1>
             <p className="mt-6 max-w-md text-lg text-mute">
               Redes, web y Google Maps en un solo lugar. Desde Zárate, con atención personal.

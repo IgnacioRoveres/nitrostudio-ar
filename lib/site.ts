@@ -40,7 +40,7 @@ export const SERVICES = [
   {
     icon: "📍",
     title: "Google Maps",
-    text: "Su negocio visible y con horarios al día.",
+    text: "Tu negocio visible y con horarios al día.",
     points: ["Alta y verificación del perfil", "Horarios, fotos y servicios actualizados", "Reseñas y publicaciones mensuales"],
   },
 ] as const;
